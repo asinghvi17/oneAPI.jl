@@ -11,7 +11,43 @@ corrections to unsupported behavior, or changes to support floors; those are lab
 separately below. Patch releases are listed as subsections of the minor release they
 belong to.
 
-## v2.12 (unreleased)
+## v2.13 (unreleased)
+
+oneAPI.jl uses the sparse arrays of GPUArrays 13, which it requires.
+
+*Technically breaking changes*:
+
+- `oneSparseMatrixCSR`, `oneSparseMatrixCSC` and `oneSparseMatrixCOO` are aliases of GPUArrays'
+  sparse matrix types with `oneVector` storage. The matrices are immutable, and the `nnz` and
+  `handle` fields are deprecated in favor of `nnz(A)` and `oneMKL.sparse_matrix_handle(A)`.
+- A matrix constructed from buffers borrows them, so `unsafe_free!` also frees the storage of
+  other matrices that use the same buffers, and `copyto!` to a sparse matrix overwrites and resizes
+  its buffers instead of replacing them.
+- The `CSR` and `CSC` constructors need a pointer vector of the right length, also for a matrix
+  without entries; an empty one is deprecated.
+- Constructing a matrix from one in the same format, like `oneSparseMatrixCSR(A)` of a CSR matrix,
+  returns a copy.
+- `adapt(Array, A)` keeps the format of CSR and COO matrices. Use `SparseMatrixCSC(A)` to convert.
+- `similar(A, T, (n,))` returns a sparse vector, like SparseArrays, and slices such as `A[:, 1:2]`
+  are sparse.
+
+*New features*:
+
+- `oneSparseVector`, and many more operations on sparse arrays: products with COO matrices,
+  between dense and sparse matrices, with `Diagonal`s and for element types that oneMKL does not
+  support, in-place broadcasts, slicing, concatenation, `dot`, `diag`, `spdiagm`, `exp`, and more.
+- The values of a sparse matrix can be changed after it was used in a product. Products of a
+  transposed CSR matrix, or a CSC one, with a dense matrix used to keep using the old values.
+- Triangular solves with a transposed or adjoint `oneSparseMatrixCSR` and multiple right-hand
+  sides, which used to abort the process.
+
+*Bug fixes*:
+
+- Products with a transposed dense matrix, like `A * B'`, no longer abort the process.
+- Triangular solves with the adjoint of a complex `oneSparseMatrixCSR` gave wrong results.
+- The oneMKL sparse wrappers throw an error when oneMKL reports one.
+
+## v2.12 (December 2026)
 
 *New features*:
 

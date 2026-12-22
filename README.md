@@ -266,9 +266,8 @@ julia> y = dA * x;  # matrix-vector multiplication via LinearAlgebra
 ```
 
 Sparse matrices are also available in CSC (`oneSparseMatrixCSC`) and COO
-(`oneSparseMatrixCOO`) formats. Note that oneMKL's sparse back-end is CSR-based, so some
-operations — notably the triangular solves and multiplications — are unavailable for CSC
-matrices and will throw an `ArgumentError`.
+(`oneSparseMatrixCOO`) formats. Note that oneMKL's sparse back-end is CSR-based, so
+triangular solves are unavailable for the other formats and will throw an `ArgumentError`.
 
 ### Writing portable code
 
