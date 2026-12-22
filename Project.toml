@@ -43,6 +43,9 @@ EnzymeCore = "f151be2c-9106-41f4-ab19-57ee4f262869"
 [extensions]
 EnzymeCoreExt = "EnzymeCore"
 
+[sources]
+GPUArrays = {url = "https://github.com/JuliaGPU/GPUArrays.jl", rev = "tb/sparse"}
+
 [compat]
 AbstractFFTs = "1.5.0"
 Adapt = "4"
